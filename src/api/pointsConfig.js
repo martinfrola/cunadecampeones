@@ -4,7 +4,7 @@ import {
     getDocs,
     setDoc,
     doc,
-  } from "firebase/firestore/lite";
+  } from "firebase/firestore";
   import { app } from "./main";
 
   const db = getFirestore(app);
@@ -17,13 +17,9 @@ import {
   };
 
   export const addPointsConfig = async (data) => {
-    try {
-        // Usar forEach para iterar sobre cada objeto en el array y guardarlos en Firebase
-        data.forEach(async (obj) => {
-            await setDoc(doc(db, "PointsConfig", obj.category), obj);
-        });
-        alert("Se guardaron los datos correctamnte")
-    } catch (error) {
-        alert(`Hubo un error al guardar los datos. Error: ${error}`)
-    }
+    // Promise.all y no forEach: con forEach los await quedaban sueltos y la
+    // funcion terminaba antes de que se escribiera nada.
+    await Promise.all(
+      data.map((obj) => setDoc(doc(db, "PointsConfig", obj.category), obj))
+    );
   }

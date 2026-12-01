@@ -10,6 +10,7 @@ import {  Typography,
   Box,
   Grid} from "@mui/material";
 import DataTable from "./DataTable";
+import { useAviso } from "./AvisoProvider";
 import { columns } from "../dataTableConfig/partidos";
 import { categories } from "../data/categories";
 import {canchas} from "../data/canchas"
@@ -40,6 +41,8 @@ export default function AgregarPartido() {
     });
   }, []);
 
+  const { exito, error } = useAviso();
+
   const handleSelectCategory = (e) => {
     if (e.target.name === "category") {
       const newListEquipos = equipos.filter(
@@ -63,7 +66,13 @@ export default function AgregarPartido() {
   };
 
   const submitPartido = async () => {
-      await addPartido(partido);
+      try {
+        await addPartido(partido);
+      } catch (e) {
+        error(e);
+        return;
+      }
+      exito("Partido guardado.");
 
       const existingIndex = rows.findIndex(row => row.id === partido.id);
 
@@ -95,7 +104,13 @@ export default function AgregarPartido() {
   }
 
   const handleDelete = async(data) => {
-    await deletePartido(data.id)
+    try {
+      await deletePartido(data.id)
+    } catch (e) {
+      error(e)
+      return
+    }
+    exito("Partido eliminado.")
     const nuevosPartidos = rows.filter(row => row.id != data.id)
     setRows(nuevosPartidos)
   }

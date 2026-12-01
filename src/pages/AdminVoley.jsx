@@ -47,7 +47,7 @@ const AdminVoley = () => {
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
             Sueños Dorados Voley
           </Typography>
-          <img src={Logo} alt="Logo" style={{ height: 64, marginRight: 10 }} /> {/* Agregar la imagen en el borde derecho */}
+          <img src={Logo} alt="logo Sueños Dorados Vóley" style={{ height: 64, marginRight: 10 }} /> {/* Agregar la imagen en el borde derecho */}
         </Toolbar>
       </AppBar>
       <Menu

@@ -1,21 +1,21 @@
 {
-  "short_name": "Cuna de Campeones",
-  "name": "Cuna de campeones",
+  "short_name": "Sueños Dorados",
+  "name": "Torneo Sueños Dorados",
   "icons": [
     {
-      "src": "./logo_cuna.jpeg",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/jpeg"
+      "src": "./icon-32.png",
+      "sizes": "16x16 24x24 32x32 64x64",
+      "type": "image/png"
     },
     {
-      "src": "./logo_cuna.jpeg",
-      "type": "image/jpeg",
-      "sizes": "192x192"
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
     },
     {
-      "src": "./logo_cuna.jpeg",
-      "type": "image/jpeg",
-      "sizes": "512x512"
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ],
   "start_url": ".",

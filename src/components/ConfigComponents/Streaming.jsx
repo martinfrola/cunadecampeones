@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { Box, TextField, Button, Grid, InputLabel, Typography } from "@mui/material";
 import { getStreamingData, addStreamingData } from "../../api/streaming";
+import { useAviso } from "../AvisoProvider";
 
 const Streaming = () => {
     const [streamingUrls, setStreamingUrls] = useState([]);
+    const { exito, error } = useAviso();
 
     useEffect(() => {
         async function fetchStreamingData() {
@@ -32,9 +34,13 @@ const Streaming = () => {
         setStreamingUrls(newUrls);
     };
 
-    const handleSave = () => {
-        console.log(streamingUrls)
-        addStreamingData(streamingUrls);
+    const handleSave = async () => {
+        try {
+            await addStreamingData(streamingUrls);
+            exito("Links de streaming guardados.");
+        } catch (e) {
+            error(e);
+        }
     };
 
     return (

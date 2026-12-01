@@ -5,7 +5,7 @@ import {
   doc,
   getDocs,
   deleteDoc,
-} from "firebase/firestore/lite";
+} from "firebase/firestore";
 import { app } from "./main";
 
 const db = getFirestore(app);
@@ -15,14 +15,7 @@ export const addPartido = async (data) => {
     ...data,
     formato_fecha: new Date(data.fecha + " " + data.hora),
   };
-  console.log(data.id);
-  try {
-    await setDoc(doc(db, "partidosVoley", data.id.toString()), newPartido);
-    alert("Se agregó el partido correctamente");
-  } catch (e) {
-    console.error("Error adding document: ", e);
-    alert(e.message);
-  }
+  await setDoc(doc(db, "partidosVoley", data.id.toString()), newPartido);
 };
 
 export const getPartidos = async () => {
@@ -33,10 +26,5 @@ export const getPartidos = async () => {
 };
 
 export const deletePartido = async (id) => {
-  try {
-    await deleteDoc(doc(db, "partidosVoley", id.toString()));
-    alert("Se borro correctamente el aprtido");
-  } catch (error) {
-    alert(`Hubo un error al borrar el partido: ${error}`);
-  }
+  await deleteDoc(doc(db, "partidosVoley", id.toString()));
 };

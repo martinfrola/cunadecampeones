@@ -12,6 +12,7 @@ import {
 import { columns } from "../dataTableConfig/equiposVoley";
 import { addEquipo, deleteEquipo, getAllEquipos } from "../api/equiposVoley";
 import DataTable from "./DataTable";
+import { useAviso } from "./AvisoProvider";
 import { categories } from "../data/categoriesVoley";
 export default function AgregarEquipoVoley() {
   const [rows, setRows] = useState([]);
@@ -35,6 +36,8 @@ export default function AgregarEquipoVoley() {
     zona: null,
   });
 
+  const { exito, error } = useAviso();
+
   const handleChange = (e) => {
     setDataEquipo({
       ...dataEquipo,
@@ -51,7 +54,13 @@ export default function AgregarEquipoVoley() {
     dataEquipo.sets_perdidos= parseInt(dataEquipo.sets_perdidos)
     dataEquipo.puntos_favor= parseInt(dataEquipo.puntos_favor)
     dataEquipo.puntos_contra= parseInt(dataEquipo.puntos_contra)
-    await addEquipo(dataEquipo)
+    try {
+      await addEquipo(dataEquipo)
+    } catch (e) {
+      error(e)
+      return
+    }
+    exito("Equipo guardado.")
     setDataEquipo({
       id: null,
       name: "",
@@ -84,7 +93,13 @@ export default function AgregarEquipoVoley() {
   }
 
   const handleDelete = async(data) => {
-    await deleteEquipo(data.id)
+    try {
+      await deleteEquipo(data.id)
+    } catch (e) {
+      error(e)
+      return
+    }
+    exito("Equipo eliminado.")
     const nuevosEquipos = rows.filter(row => row.id != data.id)
     setRows(nuevosEquipos)
   }

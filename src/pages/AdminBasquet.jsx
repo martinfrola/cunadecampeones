@@ -5,7 +5,7 @@ import AgregarPartido from "../components/AgregarPartido";
 import AgregarResultado from "../components/AgregarResultado";
 import { AppBar, Toolbar, Typography, IconButton, Menu, MenuItem, Box } from "@mui/material";
 import MenuIcon from '@mui/icons-material/Menu';
-import Logo from '../assests/images/logo_cuna.jpeg'; // Importar la imagen
+import Logo from '../assests/images/logo_suenos_basquet_sin_fondo.png'; // Importar la imagen
 import Configuracion from "../components/Configuracion";
 
 const Admin = () => {
@@ -48,7 +48,7 @@ const Admin = () => {
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
             Sueños Dorados Basquet
           </Typography>
-          <img src={Logo} alt="Logo" style={{ height: 64, marginRight: 10 }} />
+          <img src={Logo} alt="logo Sueños Dorados Básquet" style={{ height: 64, marginRight: 10 }} />
         </Toolbar>
       </AppBar>
 

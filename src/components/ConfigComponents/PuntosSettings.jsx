@@ -1,9 +1,11 @@
 import { Box, Switch, Grid, InputLabel, Button, Typography } from "@mui/material";
 import React, { useState, useEffect } from "react";
 import { getPointsConfig, addPointsConfig } from "../../api/pointsConfig";
+import { useAviso } from "../AvisoProvider";
 
 export const PuntosSettings = () => {
   const [categoriesPointsConfig, setCategoriesPointsConfig] = useState([]);
+  const { exito, error } = useAviso();
 
   useEffect(() => {
     obtenerDatosFirebase();
@@ -33,9 +35,9 @@ export const PuntosSettings = () => {
   const handleSave = async () => {
     try {
       await addPointsConfig(categoriesPointsConfig);
-      console.log("Configuración guardada correctamente:", categoriesPointsConfig);
-    } catch (error) {
-      console.error("Error al guardar la configuración:", error);
+      exito("Configuración de puntos guardada.");
+    } catch (e) {
+      error(e);
     }
   };
 

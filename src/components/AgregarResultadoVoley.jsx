@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { getPartidos, deletePartido } from "../api/partidosVoley";
-import { addResultado, deleteResultado, getResultados } from "../api/resultadosVoley";
-import { updateEquipos } from "../api/equiposVoley";
+import { getPartidos } from "../api/partidosVoley";
+import { deleteResultado, getResultados } from "../api/resultadosVoley";
+import { guardarResultado } from "../api/equiposVoley";
 import DataTable from "./DataTable";
+import { useAviso } from "./AvisoProvider";
 import {
   TextField,
   Select,
@@ -25,6 +26,7 @@ export default function AgregarResultadoVoley() {
   const [isEditing, setIsEditing] = useState(false)
   const [pointsConfig, setPointsConfig] = useState([])
   const [isButtonDisable, setisButtonDisable] = useState(false)
+  const { exito, error, info } = useAviso();
   useEffect(() => {
     getPartidos().then((res) => {
       setPartidos(res);
@@ -67,44 +69,62 @@ export default function AgregarResultadoVoley() {
 
 
   const submitResultado = async () => {
-    const resultadoActualizado = calcularSetsGanados(resultado)
-    const sumaPuntos = pointsConfig.filter(res => res.category == resultado.category)
-    console.log(sumaPuntos)
-    if(sumaPuntos[0].sumaPuntos) {
-    // await updateEquipos(resultado, isEditing);
-        await updateEquipos(resultadoActualizado, isEditing);
+    setisButtonDisable(true);
+    try {
+      if (!resultado?.id) {
+        throw new Error("Elegí un partido antes de cargar el resultado.");
+      }
+      const resultadoActualizado = calcularSetsGanados(resultado);
+      const config = pointsConfig.find((c) => c.category === resultado.category);
+      if (!config) {
+        throw new Error(
+          `La categoria "${resultado.category}" no esta en la configuracion de puntos. ` +
+            `Cargala desde Configuracion antes de seguir.`
+        );
+      }
 
+      // Una sola operacion atomica: resultado + puntos de los dos equipos +
+      // borrado del partido. O entra todo o no entra nada.
+      const { sincronizado } = await guardarResultado(resultadoActualizado, {
+        isEditing,
+        sumarPuntos: Boolean(config.sumaPuntos),
+      });
+
+      const existingIndex = rows.findIndex((row) => row.id === resultadoActualizado.id);
+      if (existingIndex !== -1) {
+        const updatedRows = [...rows];
+        updatedRows[existingIndex] = resultadoActualizado;
+        setRows(updatedRows);
+      } else {
+        setRows((oldRows) => [resultadoActualizado, ...oldRows]);
+      }
+
+      (sincronizado ? exito : info)(
+        sincronizado
+          ? "Resultado cargado."
+          : "Guardado en este dispositivo. Se sincroniza solo cuando vuelva la conexion."
+      );
+
+      setIsEditing(false);
+      setResultado({
+        sets_visitante: "",
+        equipo_local_id: null,
+        cancha_id: "",
+        hora: "",
+        equipo_local: "",
+        fecha: "",
+        cancha: "",
+        equipo_visitante_id: null,
+        id: null,
+        sets_local: "",
+        category: "",
+        equipo_visitante: "",
+      });
+    } catch (e) {
+      error(e);
+    } finally {
+      setisButtonDisable(false);
     }
-    
-    await addResultado(resultadoActualizado);
-    await deletePartido(resultadoActualizado.id);
-    
-    const existingIndex = rows.findIndex(row => row.id === resultadoActualizado.id);
-    if (existingIndex !== -1) {
-      // Si el objeto ya existe, reemplazarlo en su posición actual
-      const updatedRows = [...rows];
-      updatedRows[existingIndex] = resultadoActualizado;
-      setRows(updatedRows);
-    } else {
-      // Si el objeto no existe, agregarlo al inicio del array
-      setRows(oldRows => [resultadoActualizado, ...oldRows]);
-    }
-    setIsEditing(false)
-    setResultado({
-      sets_visitante: "",
-      equipo_local_id: null,
-      cancha_id: "",
-      hora: "",
-      equipo_local: "",
-      fecha: "",
-      cancha: "",
-      equipo_visitante_id: null,
-      id: null,
-      sets_local: "",
-      category: "",
-      equipo_visitante: "",
-    })
-    setisButtonDisable(false)
   };
 
   const handleEdit = (data) => {
@@ -113,7 +133,13 @@ export default function AgregarResultadoVoley() {
   }
 
   const handleDelete = async(data) => {
-    await deleteResultado(data.id)
+    try {
+      await deleteResultado(data.id)
+    } catch (e) {
+      error(e)
+      return
+    }
+    exito("Resultado eliminado.")
     const nuevosResultados = rows.filter(row => row.id != data.id)
     setRows(nuevosResultados)
   }
@@ -259,10 +285,7 @@ export default function AgregarResultadoVoley() {
         <Button
           sx={{ width: "200px" }}
           variant="contained"
-          onClick={() => {
-            submitResultado()
-            setisButtonDisable(true)
-          }}
+          onClick={submitResultado}
           disabled={isButtonDisable}
         >
           Cargar Resultado
@@ -284,6 +307,7 @@ export default function AgregarResultadoVoley() {
       </Box>
 
       <DataTable columns={columns} rows={rows} setData={(data) => handleEdit(data)} onDelete={(data) => handleDelete(data)}/>
+
     </Box>
   );
 }

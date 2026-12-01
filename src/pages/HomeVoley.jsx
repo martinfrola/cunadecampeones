@@ -41,7 +41,7 @@ const HomeVoley = () => {
       >
         <img 
           src={logo} 
-          alt="logo cuna de campeones" 
+          alt="logo Sueños Dorados Vóley" 
           width="140px"
           style={{ cursor: "pointer" }}
           onClick={() => navigate("/")}

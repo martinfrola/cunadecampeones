@@ -12,6 +12,7 @@ import {
 import { columns } from "../dataTableConfig/equipos";
 import { addEquipo, deleteEquipo } from "../api/equipos";
 import DataTable from "./DataTable";
+import { useAviso } from "./AvisoProvider";
 import { getAllEquipos } from "../api/equipos";
 import { categories } from "../data/categories";
 export default function AgregarEquipo() {
@@ -34,6 +35,8 @@ export default function AgregarEquipo() {
     zona: null,
   });
 
+  const { exito, error } = useAviso();
+
   const handleChange = (e) => {
     setDataEquipo({
       ...dataEquipo,
@@ -48,7 +51,13 @@ export default function AgregarEquipo() {
     dataEquipo.partidos_perdidos= parseInt(dataEquipo.partidos_perdidos)
     dataEquipo.puntos_favor= parseInt(dataEquipo.puntos_favor)
     dataEquipo.puntos_contra= parseInt(dataEquipo.puntos_contra)
-    await addEquipo(dataEquipo)
+    try {
+      await addEquipo(dataEquipo)
+    } catch (e) {
+      error(e)
+      return
+    }
+    exito("Equipo guardado.")
     setDataEquipo({
       id: null,
       name: "",
@@ -79,7 +88,13 @@ export default function AgregarEquipo() {
   }
 
   const handleDelete = async(data) => {
-    await deleteEquipo(data.id)
+    try {
+      await deleteEquipo(data.id)
+    } catch (e) {
+      error(e)
+      return
+    }
+    exito("Equipo eliminado.")
     const nuevosEquipos = rows.filter(row => row.id != data.id)
     setRows(nuevosEquipos)
   }

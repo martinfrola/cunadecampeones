@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom"; // ✅ Import necesario
 import Partidos from "../components/Partidos";
 import Resultados from "../components/Resultados";
 import Posiciones from "../components/Posiciones";
-import logo from "../assests/images/logo_cuna.jpeg";
+import logo from "../assests/images/logo_suenos_basquet_sin_fondo.png";
 import Footer from "../components/Footer";
 
 const HomeBasquet = () => {
@@ -46,7 +46,7 @@ const HomeBasquet = () => {
         {/* ✅ Logo clickeable que lleva al home */}
         <img
           src={logo}
-          alt="logo cuna de campeones"
+          alt="logo Sueños Dorados Básquet"
           width="140px"
           style={{ cursor: "pointer" }}
           onClick={() => navigate("/")}

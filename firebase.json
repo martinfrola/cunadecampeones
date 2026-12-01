@@ -1,13 +1,32 @@
 {
-  "hosting": {
-    "site": "cunadecampeones",
-    "public": "build",
-    "rewrites": [
-      {
-        "source": "**",
-        "destination": "/index.html"
-      }
-    ],
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"]
-  }
+  "hosting": [
+    {
+      "site": "suenosdorados",
+      "public": "build",
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ],
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"]
+    },
+    {
+      "site": "cunadecampeones",
+      "public": "hosting-redirect",
+      "redirects": [
+        {
+          "source": "/",
+          "destination": "https://suenosdorados.web.app/",
+          "type": 301
+        },
+        {
+          "source": "/:resto*",
+          "destination": "https://suenosdorados.web.app/:resto*",
+          "type": 301
+        }
+      ],
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"]
+    }
+  ]
 }
