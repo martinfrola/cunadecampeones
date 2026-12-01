@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Typography from "@mui/material/Typography";
-import { Box, Link } from "@mui/material";
+import { Box, Link, Divider } from "@mui/material";
 
 PartidoCard.propTypes = {
   partido: PropTypes.object,
@@ -24,11 +24,15 @@ export default function PartidoCard({ partido, type, links }) {
   return (
     <Card
       sx={{
-        width: 320,
-        height: 170,
-        marginBottom: 1,
-        marginRight: 3,
+        width: 340,
+        height: "auto",
+        mb: 1,
+        mr: 3,
         border: 1,
+        borderColor: "divider",
+        cursor: "pointer",
+        transition: "0.2s",
+        "&:hover": { boxShadow: 4 },
       }}
       onClick={() => console.log(partido.id)}
     >
@@ -73,6 +77,9 @@ export default function PartidoCard({ partido, type, links }) {
             </Typography>
           )}
         </Box>
+
+        <Divider sx={{ my: 1 }} />
+
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <Typography sx={{ fontWeight: "bold" }} color="primary.blue">
             Cancha: {partido.cancha}

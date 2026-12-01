@@ -110,7 +110,7 @@ export default function AgregarPartido() {
         padding: "20px"
       }}>
         <Typography variant="h5" sx={{ textAlign: "center", marginBottom: 5 }}>
-          Agregar partido
+          Agregar partido Basquet
         </Typography>
         <Grid container spacing={3}>
           <Grid item xs={12} sm={6}>

@@ -125,7 +125,7 @@ export default function AgregarResultado() {
       padding: "20px"
     }}>
       <Typography variant="h5" sx={{ textAlign: "center", marginBottom: 5 }}>
-        Agregar resultado
+        Agregar resultado Basquet
       </Typography>
       <Grid container spacing={3}>
       <Grid item xs={12} sm={6}>

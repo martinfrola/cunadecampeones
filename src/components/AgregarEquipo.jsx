@@ -95,7 +95,7 @@ export default function AgregarEquipo() {
       }}
     >
       <Typography variant="h5" sx={{ textAlign: "center", marginBottom: 5 }}>
-        Agregar equipo
+        Agregar equipo Basquet
       </Typography>
       <Grid container spacing={3}>
         <Grid item xs={12} sm={6}>
@@ -148,6 +148,10 @@ export default function AgregarEquipo() {
             <MenuItem value="4">4</MenuItem>
             <MenuItem value="5">5</MenuItem>
             <MenuItem value="6">6</MenuItem>
+            <MenuItem value="7">7</MenuItem>
+            <MenuItem value="8">8</MenuItem>
+            <MenuItem value="9">9</MenuItem>
+            <MenuItem value="10">10</MenuItem>
           </Select>
         </Grid>
         <Grid item xs={12} sm={6}>

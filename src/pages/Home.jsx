@@ -1,84 +1,85 @@
-import { Box, Button, Switch } from "@mui/material";
-import React, { useState, useEffect } from "react";
-import Partidos from "../components/Partidos";
-import Resultados from "../components/Resultados";
-import Posiciones from "../components/Posiciones";
-import logo from "../assests/images/logo_cuna.jpeg";
+import React from "react";
+import { Box, Grid, Typography } from "@mui/material";
+import { useNavigate } from "react-router-dom";
+import basquet from "../assests/images/logo_suenos_basquet.jpg";
+import voley from "../assests/images/logo_suenos_voley.jpg";
 import Footer from "../components/Footer";
+
 const Home = () => {
-  const [pageSelected, setPageSelected] = useState("partidos");
-  const [activo, setActivo] = useState(false);
+  const navigate = useNavigate();
 
-  function cambiarVista() {
-    setPageSelected((pageSelected) =>
-      pageSelected === "partidos" ? "resultados" : "partidos"
-    );
-  }
-  useEffect(() => {
-    let intervalo;
-    if (activo) {
-      intervalo = setInterval(() => {
-        cambiarVista(), console.log("entro al interval");
-      }, 60000);
-    }
-    return () => clearInterval(intervalo);
-  }, [activo]);
+  const handleClick = (path) => {
+    navigate(path);
+  };
 
-  function handleSwitch() {
-    setActivo(!activo);
-  }
   return (
-    <Box sx={{ marginX: 5 }}>
+    <Box>
+
+    
       <Box
         sx={{
+          minHeight: "70vh",
           display: "flex",
-          flexDirection: "row",
-          justifyContent: "space-between",
+          flexDirection: "column",
           alignItems: "center",
+          justifyContent: "center",
+          textAlign: "center",
+          p: 4,
         }}
       >
-        <img src={logo} alt="logo cuna de campeones" width="140px" />
-        <Box sx={{ display: "flex", alignItems: "center" }}>
-          <Switch checked={activo} onChange={handleSwitch} />
-        </Box>
+
+        <Grid container spacing={6} justifyContent="center">
+          {/* 🏀 BASQUET */}
+          <Grid item xs={12} sm={6} md={4}>
+            <Box
+              component="img"
+              src={basquet}
+              alt="Sueños Básquet"
+              onClick={() => handleClick("/basquet")}
+              sx={{
+                width: "100%",
+                maxWidth: 300,
+                cursor: "pointer",
+                borderRadius: 3,
+                transition: "transform 0.3s, box-shadow 0.3s",
+                boxShadow: "0 4px 10px rgba(0,0,0,0.2)",
+                "&:hover": {
+                  transform: "scale(1.08)",
+                  boxShadow: "0 8px 20px rgba(0,0,0,0.3)",
+                },
+              }}
+            />
+            <Typography variant="h6" sx={{ mt: 2, fontWeight: 500 }}>
+              Torneo de Básquet
+            </Typography>
+          </Grid>
+
+          {/* 🏐 VOLEY */}
+          <Grid item xs={12} sm={6} md={4}>
+            <Box
+              component="img"
+              src={voley}
+              alt="Sueños Vóley"
+              onClick={() => handleClick("/voley")}
+              sx={{
+                width: "100%",
+                maxWidth: 300,
+                cursor: "pointer",
+                borderRadius: 3,
+                transition: "transform 0.3s, box-shadow 0.3s",
+                boxShadow: "0 4px 10px rgba(0,0,0,0.2)",
+                "&:hover": {
+                  transform: "scale(1.08)",
+                  boxShadow: "0 8px 20px rgba(0,0,0,0.3)",
+                },
+              }}
+            />
+            <Typography variant="h6" sx={{ mt: 2, fontWeight: 500 }}>
+              Torneo de Vóley
+            </Typography>
+          </Grid>
+        </Grid>
       </Box>
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "row",
-          justifyContent: "space-evenly",
-          marginBottom: 3,
-        }}
-      >
-        <Button
-          variant={pageSelected == "partidos" ? "contained" : "outlined"}
-          color={pageSelected == "partidos" ? "primary" : "error"}
-          onClick={() => setPageSelected("partidos")}
-        >
-          Partidos
-        </Button>
-        <Button
-          variant={pageSelected == "resultados" ? "contained" : "outlined"}
-          color={pageSelected == "resultados" ? "primary" : "error"}
-          onClick={() => setPageSelected("resultados")}
-        >
-          Resultados
-        </Button>
-        <Button
-          variant={pageSelected == "posiciones" ? "contained" : "outlined"}
-          color={pageSelected == "posiciones" ? "primary" : "error"}
-          onClick={() => setPageSelected("posiciones")}
-        >
-          Posiciones
-        </Button>
-      </Box>
-      {pageSelected == "partidos" ? (
-        <Partidos modoAuto={activo} />
-      ) : pageSelected == "resultados" ? (
-        <Resultados modoAuto={activo} />
-      ) : (
-        <Posiciones modoAuto={activo} />
-      )}
       <Footer />
     </Box>
   );

@@ -1,14 +1,16 @@
 import React, { useState } from "react";
-import AgregarEquipo from "../components/AgregarEquipo";
-import AgregarPartido from "../components/AgregarPartido";
-import AgregarResultado from "../components/AgregarResultado";
+import { useNavigate } from "react-router-dom";
+import AgregarEquipo from "../components/AgregarEquipoVoley";
+import AgregarPartido from "../components/AgregarPartidoVoley";
+import AgregarResultado from "../components/AgregarResultadoVoley";
 import { AppBar, Toolbar, Typography, IconButton, Menu, MenuItem, Box } from "@mui/material";
 import MenuIcon from '@mui/icons-material/Menu';
-import Logo from '../assests/images/logo_cuna.jpeg'; // Importar la imagen
-import Configuracion from "../components/Configuracion";
-const Admin = () => {
+import Logo from '../assests/images/logo_suenos_voley_sin_fondo.png'; // Importar la imagen
+import Configuracion from "../components/ConfiguracionVoley";
+const AdminVoley = () => {
   const [pageSelected, setPageSelected] = useState("agregarResultado");
   const [anchorEl, setAnchorEl] = useState(null);
+  const navigate = useNavigate();
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -20,6 +22,11 @@ const Admin = () => {
 
   const handleMenuItemClick = (page) => {
     setPageSelected(page);
+    handleClose();
+  };
+
+  const handleNavigate = (path) => {
+    navigate(path);
     handleClose();
   };
 
@@ -38,7 +45,7 @@ const Admin = () => {
             <MenuIcon />
           </IconButton>
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-            Cuna de Campeones
+            Sueños Dorados Voley
           </Typography>
           <img src={Logo} alt="Logo" style={{ height: 64, marginRight: 10 }} /> {/* Agregar la imagen en el borde derecho */}
         </Toolbar>
@@ -66,6 +73,10 @@ const Admin = () => {
         >
           Agregar Resultado
         </MenuItem>
+        <hr style={{ width: "100%", borderColor: "#ddd" }} />
+                <MenuItem onClick={() => handleNavigate("/admin-basquet")}>Ir a Basquet</MenuItem>
+        
+                {/* 🔹 Menú original */}
         <MenuItem
           onClick={() => handleMenuItemClick("configuracion")}
           selected={pageSelected === "configuracion"}
@@ -82,4 +93,4 @@ const Admin = () => {
   );
 };
 
-export default Admin;
+export default AdminVoley;

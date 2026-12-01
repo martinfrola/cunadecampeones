@@ -150,10 +150,10 @@ export default function Resultados({ modoAuto }) {
             }}
           >
             <MenuItem value="Todos">Todos</MenuItem>
-            <MenuItem value={"2025-04-17"}>Jueves 17</MenuItem>
-            <MenuItem value={"2025-04-18"}>Viernes 18</MenuItem>
-            <MenuItem value={"2025-04-19"}>Sábado 19</MenuItem>
-            <MenuItem value={"2025-04-20"}>Domingo 20</MenuItem>
+            <MenuItem value={"2026-04-02"}>Jueves 2</MenuItem>
+            <MenuItem value={"2026-04-03"}>Viernes 3</MenuItem>
+            <MenuItem value={"2026-04-04"}>Sabado 4</MenuItem>
+            <MenuItem value={"2026-04-05"}>Domingo 5</MenuItem>
           </Select>
         </Box>
         <Box sx={{ marginRight: 3 }}>

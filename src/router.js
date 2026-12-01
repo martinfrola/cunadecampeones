@@ -1,16 +1,30 @@
 import React from "react";
 import { createBrowserRouter } from "react-router-dom";
-import Home from "./pages/Home";
-import Admin from "./pages/Admin";
-
+import HomeBasquet from "./pages/HomeBasquet";
+import AdminBasquet from "./pages/AdminBasquet";
+import HomeVoley from "./pages/HomeVoley";
+import AdminVoley from "./pages/AdminVoley"
+// import Home from "./pages/Home"
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <Home />,
+    element: <HomeBasquet/>,
   },
   {
-    path: "/admin",
-    element: <Admin />,
+    path: "/basquet",
+    element: <HomeBasquet />,
+  },
+  {
+    path: "/admin-basquet",
+    element: <AdminBasquet />,
+  },
+  {
+    path: "/voley",
+    element: <HomeVoley />,
+  },
+  {
+    path: "/admin-voley",
+    element: <AdminVoley />,
   },
 ]);
 
