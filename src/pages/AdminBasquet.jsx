@@ -5,7 +5,7 @@ import AgregarPartido from "../components/AgregarPartido";
 import AgregarResultado from "../components/AgregarResultado";
 import { AppBar, Toolbar, Typography, IconButton, Menu, MenuItem, Box } from "@mui/material";
 import MenuIcon from '@mui/icons-material/Menu';
-import Logo from '../assests/images/logo_suenos_basquet_sin_fondo.png'; // Importar la imagen
+import Logo from '../assests/images/logo_suenos_basquet_sin_fondo.svg'; // Importar la imagen
 import Configuracion from "../components/Configuracion";
 
 const Admin = () => {

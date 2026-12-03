@@ -13,6 +13,7 @@ import {
 } from "@mui/material";
 import { getAllEquipos } from "../api/equipos";
 import { categories } from "../data/categories";
+import { dias } from "../data/dias";
 import { getStreamingData } from "../api/streaming";
 
 Resultados.propTypes = {
@@ -150,10 +151,11 @@ export default function Resultados({ modoAuto }) {
             }}
           >
             <MenuItem value="Todos">Todos</MenuItem>
-            <MenuItem value={"2026-04-02"}>Jueves 2</MenuItem>
-            <MenuItem value={"2026-04-03"}>Viernes 3</MenuItem>
-            <MenuItem value={"2026-04-04"}>Sabado 4</MenuItem>
-            <MenuItem value={"2026-04-05"}>Domingo 5</MenuItem>
+            {dias.map((d) => (
+              <MenuItem key={d.value} value={d.value}>
+                {d.label}
+              </MenuItem>
+            ))}
           </Select>
         </Box>
         <Box sx={{ marginRight: 3 }}>

@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom"; // ✅ Import necesario
 import Partidos from "../components/Partidos";
 import Resultados from "../components/Resultados";
 import Posiciones from "../components/Posiciones";
-import logo from "../assests/images/logo_suenos_basquet_sin_fondo.png";
+import logo from "../assests/images/logo_suenos_basquet_sin_fondo.svg";
 import Footer from "../components/Footer";
 
 const HomeBasquet = () => {

@@ -1,7 +1,7 @@
 import React from "react";
 import { Box, Grid, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
-import basquet from "../assests/images/logo_suenos_basquet.jpg";
+import basquet from "../assests/images/logo_suenos_basquet.svg";
 import voley from "../assests/images/logo_suenos_voley.jpg";
 import Footer from "../components/Footer";
 
